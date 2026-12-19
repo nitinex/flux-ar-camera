@@ -33,6 +33,8 @@ Carry Blue, Red or Purple on your index finger. Point your index or both fingers
 
 ## Flux Camera for Windows
 
+After the first launch, run `powershell -File .\FluxDesktop\shortcut.ps1 -Calls` from the project folder to create a **Flux Desktop** shortcut with a custom icon and no console window. Omit `-Calls` for local preview mode.
+
 After quick start, install [uv](https://docs.astral.sh/uv/) and launch **Flux Camera.cmd**. Choose **USB Camera** for a DirectShow device named USB Camera. For other webcams, choose **Chrome camera** and grant permission. Close other previews using the same webcam.
 
 For calls install [OBS Studio](https://obsproject.com/) with its virtual camera. Leave OBS Studio's own output off. Check **OBS Virtual Camera for WhatsApp Web & Meet**, then click **Start camera**. Run `"Flux Camera.cmd" --calls` to preselect this checkbox. The **WhatsApp Web** link appears after OBS accepts a frame. Open it, link your account if needed and choose **OBS Virtual Camera** in the call camera selector or browser camera settings. Calling and device availability depend on your account and browser. Keep Flux visible. Do not open a second Flux meeting window.
