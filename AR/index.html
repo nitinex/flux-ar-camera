@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Flux v5 • Gesture camera</title>
+<link rel="stylesheet" href="style.css?v=5.1">
+<body>
+<video id="feed" muted playsinline></video><canvas></canvas>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+<header><div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(-46 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate(46 20 20)"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>FLUX</div>
+<span id="badge">Preview v5</span>
+<span id="meeting">Meeting mode</span><div class="tools"><button id="help" aria-label="Gesture guide" title="Gesture guide">?</button><button id="full" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button></div></header>
+<aside hidden><b>Gesture guide</b>
+<p><em>Rasengan</em> · Spread all five fingers. Pull your hand back to enlarge either cyan effect.</p>
+<p><em>Rasenshuriken</em> · Keep four fingers straight and tuck your thumb across the palm. Spread it again to bring back Rasengan.</p>
+<p>Raise your index and middle fingers on the <em>left for Blue</em> or <strong>right for Red</strong>. Carry on one index or keep the V. Point at the lens to launch. Raise the V again to reload.</p>
+<p><b>Hollow Purple</b> · Bring both V signs together. Move one hand away while holding the other still. Purple follows the moving index. Raise just one index to switch hands.</p>
+<p>Aim your index and middle fingers at the lens to fire Purple. Lower both hands out of view to cancel.</p>
+<small>Mirrored camera • Processing stays on this device</small></aside>
+<footer>
+<nav aria-label="Preview effects">
+<button data-id="0" style="--c:#29b6f6">Rasengan</button>
+<button data-id="4" style="--c:#a0f4ff">Rasenshuriken</button>
+<button data-id="1" style="--c:#438aff">Blue</button>
+<button data-id="2" style="--c:#ef5350">Red</button>
+<button data-id="3" style="--c:#cf84ff" aria-pressed="true">Fusion</button>
+</nav>
+<div id="message" role="status"></div>
+<button id="start"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="M15 10L22 6V18L15 14Z"/></svg><span>Start camera</span></button>
+</footer>
+<script type="module" src="main.js?v=5.1"></script>
+</body></html>
+

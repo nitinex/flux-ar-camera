@@ -1,0 +1,9 @@
+.meet/
+node_modules/
+__pycache__/
+*.task
+*.exe
+*.log
+*.zip
+.env*
+.DS_Store

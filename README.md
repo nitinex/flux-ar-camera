@@ -1,0 +1,53 @@
+# Flux AR Camera
+
+Control five anime-inspired effects with your hands in a live webcam view. Carry an orb on a fingertip, combine two orbs, or aim at the lens to fire. Optional Windows meeting mode sends video to OBS Virtual Camera without controls or tracking lines.
+
+![Rasenshuriken in the camera-free preview](docs/preview.png)
+
+## Quick start
+
+Install Python 3.10 or newer and Node.js 20 or newer with npm. Use Chrome or Edge.
+
+```sh
+git clone https://github.com/nitinex/flux-ar-camera.git
+cd flux-ar-camera
+python setup_flux.py
+python AR/camera.py
+```
+
+Setup downloads the pinned MediaPipe package and verifies the hand model checksum. The Python server opens a local page. Try the preview buttons without a webcam, or click **Start camera** and allow camera access. On Windows, you can also run **AR/Start Camera.cmd** after setup.
+
+## Gestures
+
+| Effect | How to use it |
+| --- | --- |
+| Rasengan | Spread all five fingers. Move your hand away from the camera to enlarge the sphere. |
+| Rasenshuriken | Tuck your thumb across your palm while keeping four fingers straight. Open it again to return to Rasengan. |
+| Lapse Blue | Raise your index and middle fingers on the left of the mirrored view. |
+| Reversal Red | Make the same V sign on the right. |
+| Hollow Purple | Start with both V signs apart. Bring the tips together, then move one hand away while keeping the other still. |
+
+Carry Blue, Red or Purple on your index finger. Point your index or both fingers directly at the lens to launch. Raise the V again after impact to reload. Move both hands out of view to cancel Purple.
+
+![Blue implosion and Red shockwaves](docs/effects.png)
+
+## Windows meeting mode
+
+1. Complete quick start. Install [OBS Studio](https://obsproject.com/) with its virtual camera and [uv](https://docs.astral.sh/uv/).
+2. Close the normal camera preview. Run **Flux Meetings.cmd** from the repository root. On first run it creates a Python 3.12 environment and installs the bridge dependencies.
+3. Click **Start meeting camera** and wait for **OBS Virtual Camera**. Keep the window visible. Leave OBS Studio's own virtual output off.
+4. In Google Meet, open **Settings → Video** and select **OBS Virtual Camera**. Other apps must support that device. WhatsApp Desktop may omit it.
+
+The bridge targets 1280 × 720 at 30 fps. Actual performance depends on the browser and hardware.
+
+## Privacy
+
+Tracking runs locally in a browser worker. Normal mode keeps frames in the browser. Meeting mode sends composited video over a loopback WebSocket to a local Python process. Apps using the virtual camera can receive that video. Flux does not record video or request microphone access. Click **Stop camera** to release the webcam.
+
+## Development
+
+Run `node AR/test.mjs` to test tracking and gestures with synthetic landmarks. The [renderer](renderer/README.md) regenerates the included effect clips.
+
+## License
+
+[MIT](LICENSE) covers the original project code and effect renders. Dependencies and external models retain their own terms. [MediaPipe](https://github.com/google-ai-edge/mediapipe) is Apache-2.0 licensed. The [Hand Landmarker model](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) is downloaded separately. This independent fan project has no affiliation with the referenced franchises.
