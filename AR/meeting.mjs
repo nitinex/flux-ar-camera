@@ -1,10 +1,10 @@
-﻿export function meetingOutput(feed,overlay){
+﻿export function meetingOutput(feed,overlay,onReady=()=>{}){
  const frame=document.createElement('canvas');
  frame.width=1280;frame.height=720;
  const ctx=frame.getContext('2d',{alpha:false});
- let socket,ready=false,last=0;
+ let socket,ready=false,last=0,connected=false;
  function stop(){
-  ready=false;socket?.close();socket=null;
+  connected=false;onReady(false);ready=false;socket?.close();socket=null;
  }
  function start(){
   stop();
@@ -14,12 +14,13 @@
    if(socket!==ws)return;
    if(data==='ready'||data==='ok'){
     ready=true;
+    if(data==='ok'&&!connected){connected=true;onReady(true)}
     if(data==='ready')document.querySelector('#meeting').textContent='OBS Virtual Camera';
    }else message.textContent=data;
   };
   ws.onclose=()=>{
    if(socket!==ws)return;
-   ready=false;
+   ready=false;onReady(false);
    document.querySelector('#meeting').textContent='Output off';
    if(!message.textContent)message.textContent='Virtual camera disconnected. Restart meeting mode.';
   };
@@ -39,7 +40,7 @@
   ctx.drawImage(overlay,(1280-w*fit)/2,(720-h*fit)/2,w*fit,h*fit);
   ctx.restore();
   frame.toBlob(blob=>{
-   if(ws===socket&&ws.readyState===1&&blob)ws.send(blob);
+   if(ws===socket&&ws.readyState===1) {if(blob)ws.send(blob);else ready=true;}
   },'image/jpeg',.9);
  }
  return {start,stop,send};

@@ -10,6 +10,7 @@ host=f'127.0.0.1:{port}'
 active=False
 async def bridge(req):
     global active
+    host=f"127.0.0.1:{req.transport.get_extra_info('sockname')[1]}"
     if req.headers.get('Origin')!='http://'+host or req.host!=host: raise web.HTTPForbidden()
     ws=web.WebSocketResponse(max_msg_size=2000000,heartbeat=8)
     await ws.prepare(req)

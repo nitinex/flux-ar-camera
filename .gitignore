@@ -7,3 +7,5 @@ __pycache__/
 *.zip
 .env*
 .DS_Store
+
+FluxDesktop/test-captures/

@@ -31,6 +31,14 @@ Carry Blue, Red or Purple on your index finger. Point your index or both fingers
 
 ![Blue implosion and Red shockwaves](docs/effects.png)
 
+## Flux Camera for Windows
+
+After quick start, install [uv](https://docs.astral.sh/uv/) and launch **Flux Camera.cmd**. Choose **USB Camera** for a DirectShow device named USB Camera. For other webcams, choose **Chrome camera** and grant permission. Close other previews using the same webcam.
+
+For calls install [OBS Studio](https://obsproject.com/) with its virtual camera. Leave OBS Studio's own output off. Check **OBS Virtual Camera for WhatsApp Web & Meet**, then click **Start camera**. Run `"Flux Camera.cmd" --calls` to preselect this checkbox. The **WhatsApp Web** link appears after OBS accepts a frame. Open it, link your account if needed and choose **OBS Virtual Camera** in the call camera selector or browser camera settings. Calling and device availability depend on your account and browser. Keep Flux visible. Do not open a second Flux meeting window.
+
+**Photo** saves a mirrored JPEG. **Record** saves silent video (MP4, with WebM fallback). Files stay in Pictures / Flux Camera. Stop recording and wait for the saved filename before closing. **Stop camera** also stops virtual output.
+
 ## Windows meeting mode
 
 1. Complete quick start. Install [OBS Studio](https://obsproject.com/) with its virtual camera and [uv](https://docs.astral.sh/uv/).
@@ -42,7 +50,7 @@ The bridge targets 1280 × 720 at 30 fps. Actual performance depends on the brow
 
 ## Privacy
 
-Tracking runs locally in a browser worker. Normal mode keeps frames in the browser. Meeting mode sends composited video over a loopback WebSocket to a local Python process. Apps using the virtual camera can receive that video. Flux does not record video or request microphone access. Click **Stop camera** to release the webcam.
+Tracking runs locally in a browser worker. Normal mode keeps frames in the browser. Meeting mode sends composited video over a loopback WebSocket to a local Python process. Apps using the virtual camera can receive that video. Desktop capture saves only on request. Flux does not request microphone access. Click **Stop camera** to release the webcam.
 
 ## Development
 
