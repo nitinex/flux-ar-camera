@@ -1,5 +1,6 @@
 import {meetingOutput} from './meeting.mjs';
-import {Director,dist,between,mix,clamp,smooth,chakraSize} from './director.mjs?v=5';
+import {Director,dist,between,mix,clamp,smooth,chakraSize} from './director.mjs?v=6';
+import {shield,trackShield} from './shield.mjs';
 import {renderShot} from './shots.mjs?v=5';
 const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),feed=$('video'),start=$('#start'),badge=$('#badge'),msg=$('#message');
 const meeting=location.port==='8776'&&new URLSearchParams(location.search).has('meeting')?meetingOutput(feed,canvas):null;
@@ -219,13 +220,13 @@ function camera(now,dt){
  const latest=director.shots.at(-1);
  const carrier=burst&&burst.shot==null?burst.owner:null;
  if(!meeting)for(const t of tracks)skeleton(t,now,t===carrier);
- const gesture=tracks.find(t=>now-t.last<150&&['palm','blades'].includes(t.kind))?.kind;
+ const gesture=tracks.find(t=>now-t.last<150&&['palm','blades','shield'].includes(t.kind))?.kind;
  const label=burst?(carrier?'Purple · Index':'Purple · Launch'):
   latest?(latest.color===1?'Blue · Launch':'Red · Launch'):
-  gesture==='blades'?'Rasenshuriken':gesture==='palm'?'Rasengan':'Live';
+  gesture==='shield'?'Mystic Shield':gesture==='blades'?'Rasenshuriken':gesture==='palm'?'Rasengan':'Live';
  if(badge.textContent!==label){
   badge.textContent=label;
-  badge.style.setProperty('--c',burst?'#d492ff':latest?colors[latest.color]:gesture?'#29b6f6':'#70efc0');
+  badge.style.setProperty('--c',burst?'#d492ff':latest?colors[latest.color]:gesture==='shield'?'#ff681b':gesture?'#29b6f6':'#70efc0');
  }
  const pair=tracks.filter(t=>t.loaded&&t.kind==='pair'&&now-t.last<180).sort((a,b)=>a.color-b.color);
  let pull=0,mid;
@@ -236,6 +237,7 @@ function camera(now,dt){
  }
  for(const t of tracks){
   const visible=now-t.last<145&&!burst;
+  trackShield(ctx,t,visible,now,unit,W);
   const {radius,diameter}=chakraSize(t.palmSize,unit);
   const transform=visible&&t.kind==='blades';
   if(transform&&!t.blade){
@@ -270,6 +272,16 @@ function preview(now){
  }
  ctx.globalAlpha=1;
  const r=Math.min(unit*.108,H*.09);
+ if(demo===5){
+  const top=Math.max(0,$('header').getBoundingClientRect().bottom-(innerHeight-H)/2);
+  const bottom=Math.min(H,$('nav').getBoundingClientRect().top-(innerHeight-H)/2);
+  const radius=Math.min(W*.174,H*.25,Math.max(1,bottom-top)*.39),cycle=t%6;
+  for(const side of [-1,1]){
+   const pos={x:p.x+side*radius*1.32,y:(top+bottom)/2+side*radius*.09*Math.cos(t*1.5)};
+   shield(ctx,pos,radius,cycle-(side>0?.09:0),side,1-smooth((cycle-5.55)/.45),.24+.12*Math.sin(t*1.4+side));
+  }
+  return;
+ }
  if(demo===4){blades(bladeClips[0],p,r*1.94,smooth(t/.25),Math.min(unit*1.08,H*.82));return}
  if(demo===0){orb(demo,p,r*1.94*(.45+.55*smooth(t/.45)),smooth(t/.36));return}
  if(demo===1||demo===2){

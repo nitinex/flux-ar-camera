@@ -4,7 +4,8 @@ function hand(x,kind){
  const p=[{x,y:450},{x:x-40,y:430},{x:x-64,y:408},{x:x-80,y:384},{x:x-110,y:362}];
  if(kind==='blades')p[4]={x:x-12,y:378};
  for(let i=0;i<4;i++){
-  const extended=['palm','blades'].includes(kind)||(kind==='pair'&&i<2)||(kind==='index'&&i===0);
+  const extended=['palm','blades'].includes(kind)||(kind==='pair'&&i<2)||(kind==='index'&&i===0)
+   ||(kind==='shield'&&(i===0||i===3));
   for(let j=0;j<4;j++)p.push({x:x+(i-1.5)*(30+j*7),y:350+(extended?-j*31:[0,-22,3,26][j])});
  }
  return p.map(pt=>({...pt,z:0}));
@@ -14,12 +15,21 @@ function pointed(x){
  for(let j=1;j<=3;j++)p[5+j]={x:x-45-j*4,y:350-5*j,z:-30*j};
  return p;
 }
-for(const k of ['palm','pair','index','blades','']){
+for(const k of ['palm','pair','index','blades','shield','']){
  const p=hand(200,k);
  assert.equal(classify(p),k);
  assert.equal(classify(p.map(({x,y})=>({x:y,y:x}))),k);
  assert(!pointsAtLens(p));
 }
+const shields=new Director();
+for(let time=0;time<600;time+=30){
+ const kind=time<210?'pair':'shield';
+ shields.update([hand(300,kind),hand(980,kind)],time,1280);
+}
+assert(shields.tracks.every(t=>t.kind==='shield'&&!t.loaded));
+assert(!shields.burst&&!shields.shots.length);
+for(let time=600;time<900;time+=30)shields.update([hand(300,''),hand(980,'palm')],time,1280);
+assert.deepEqual(shields.tracks.map(t=>t.kind),['','palm']);
 assert(pointsAtLens(pointed(300)));
 assert(!pointsAtLens(pointed(300).map(p=>({...p,z:-p.z}))));
 const bent=pointed(300);bent[7].x+=60;assert(!pointsAtLens(bent));

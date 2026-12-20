@@ -22,6 +22,7 @@ export function classify(p,previous=''){
   return folded?'blades':'palm';
  }
  if(fingers.join()==='true,true,false,false')return 'pair';
+ if(fingers.join()==='true,false,false,true')return 'shield';
  if(fingers.join()==='true,false,false,false')return 'index';
  return '';
 }
@@ -82,7 +83,7 @@ export class Director{
    t.tip=between(base,tip,1+.37*t.r/Math.max(1,dist(base,tip)));
    // Aimed fingers look short in the 2D image. Keep the original color
    // through this turn, even if the V sign temporarily disappears.
-   if(this.burst||this.shots.some(s=>s.color===t.color)||kind==='palm'||kind==='blades'){
+   if(this.burst||this.shots.some(s=>s.color===t.color)||kind==='palm'||kind==='blades'||kind==='shield'){
     t.loaded=false;
    }else if(t.kind==='pair'&&kind==='pair'&&t.aimSince==null){
     if(!t.loaded)t.charged=time;

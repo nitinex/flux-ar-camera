@@ -1,6 +1,6 @@
 # Flux AR Camera
 
-Control five anime-inspired effects with your hands in a live webcam view. Carry an orb on a fingertip, combine two orbs, or aim at the lens to fire. Optional Windows meeting mode sends video to OBS Virtual Camera without controls or tracking lines.
+Control six effects with your hands in a live webcam view. Carry an orb on a fingertip, combine two orbs, or aim at the lens to fire. Optional Windows meeting mode sends video to OBS Virtual Camera without controls or tracking lines.
 
 ![Rasenshuriken in the camera-free preview](docs/preview.png)
 
@@ -26,10 +26,15 @@ Setup downloads the pinned MediaPipe package and verifies the hand model checksu
 | Lapse Blue | Raise your index and middle fingers on the left of the mirrored view. |
 | Reversal Red | Make the same V sign on the right. |
 | Hollow Purple | Start with both V signs apart. Bring the tips together, then move one hand away while keeping the other still. |
+| Mystic Shield | Face your palm toward the camera. Extend your index and little finger, curling the other two fingers. Use one or both hands. Close your fist to dismiss. |
 
 Carry Blue, Red or Purple on your index finger. Point your index or both fingers directly at the lens to launch. Raise the V again after impact to reload. Move both hands out of view to cancel Purple.
 
 ![Blue implosion and Red shockwaves](docs/effects.png)
+
+Click **Mystic Shield** before starting the camera to preview the twin rotating shields.
+
+![Two golden shields with concentric inscriptions and sparks](docs/shields.png)
 
 ## Flux Camera for Windows
 
